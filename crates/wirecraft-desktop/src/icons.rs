@@ -1,6 +1,10 @@
 //! Wirecraft's 24-unit, single-weight vector vocabulary. No raster/font dependency.
 use gpui::*;
 pub fn icon(name: &'static str) -> AnyElement {
+    icon_in(name, crate::chrome::color(0x9babb9))
+}
+/// An icon stroked in `color`, for controls with their own background.
+pub fn icon_in(name: &'static str, color: Rgba) -> AnyElement {
     canvas(
         |bounds, _, _| bounds,
         move |bounds, _, window, _| {
@@ -190,6 +194,13 @@ pub fn icon(name: &'static str) -> AnyElement {
                 ],
                 "close" => &[&[[6., 6.], [18., 18.]], &[[6., 18.], [18., 6.]]],
                 "check" => &[&[[4., 12.], [9., 18.], [21., 5.]]],
+                "coffee" => &[
+                    &[[4., 9.], [17., 9.], [16., 19.], [5., 19.], [4., 9.]],
+                    &[[17., 11.], [20., 11.], [20., 15.], [16.5, 15.]],
+                    &[[2., 21.], [19., 21.]],
+                    &[[8., 2.], [7., 4.], [8., 6.]],
+                    &[[12., 2.], [11., 4.], [12., 6.]],
+                ],
                 "spark" => &[&[
                     [12., 2.],
                     [15., 9.],
@@ -223,7 +234,7 @@ pub fn icon(name: &'static str) -> AnyElement {
                 }
             }
             if let Ok(path) = path.build() {
-                window.paint_path(path, crate::chrome::color(0x9babb9));
+                window.paint_path(path, color);
             }
         },
     )

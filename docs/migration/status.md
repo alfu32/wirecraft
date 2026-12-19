@@ -2,6 +2,10 @@
 
 Wirecraft **0.6.3** ignores selected links during alignment/distribution and retains compact same-side feedback loops on the less crowded side (right on ties), preserves the 0.6.1 native diagonal routing and recovered inspector fixes, and retains the compiler/template sets and existing canvas, export and editor work. **The complete migration remains unfinished.** The authoritative source baseline is Threadworks 2.6.7 at `7d392d3a0e30b86445e00e7c03032a5188b26593`. The source checkout, its running application, live Wirecraft project/settings, and user changes to root `example.orch` / `example.copy.orch` were preserved. Changes use Conventional Commits; only patch/minor versions are authorized.
 
+## Buy Me a Coffee (0.30.0)
+
+Issue #1: a yellow **Buy me a coffee** button sits at the right end of the title bar, before the window controls. Below 900 px of window width it shows only its cup. It opens a card with the author's Buy Me a Coffee QR code (`assets/images/buymeacoffee-qr.png`, embedded) and a link that opens https://buymeacoffee.com/alfu32 in the default browser. A click outside the card or Esc closes it. Checked in a private Xvfb window at 1400 and 820 px: the button, the card, closing by an outside click, and the narrow form. Not checked: the link opening a browser, which was not clicked in the test display, and the button beside the macOS and Windows window controls.
+
 ## No console window from the Windows MSIX (0.29.2)
 
 The user reported that the installed MSIX opens a terminal window. The 0.29.1 package is already built as intended: `wirecraft-desktop.exe` uses the GUI subsystem and `wirecraft.exe` the console subsystem. Neither the desktop nor its backend starts a console tool without `CREATE_NO_WINDOW`. The window's source has not been identified, so this release changes three things:

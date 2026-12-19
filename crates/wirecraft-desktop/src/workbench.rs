@@ -771,6 +771,9 @@ impl Wirecraft {
         if group == "Commands" {
             return Some(self.render_command_list(window, cx));
         }
+        if group == "Coffee" {
+            return Some(self.render_coffee(window, cx));
+        }
         let context_menu = group.starts_with("Context");
         let dropdown = MENUBAR.contains(&group);
         let padding = gpui_component::window_paddings(window);

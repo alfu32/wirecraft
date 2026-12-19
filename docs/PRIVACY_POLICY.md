@@ -37,6 +37,9 @@ explicit command that excludes identity and AI credentials.
 - Wirecraft makes no requests to the internet. Network AI providers listed in
   Options are not implemented: AI assistance copies a prompt to your clipboard,
   and nothing is sent unless you paste it somewhere yourself.
+- The **Buy me a coffee** card shows a QR code stored in the application. Only
+  clicking its link opens https://buymeacoffee.com/alfu32, in your default
+  browser; Wirecraft itself sends nothing.
 - **Printing** submits a job only when you choose Print, to a printer configured
   on your system (CUPS on Linux and macOS).
 

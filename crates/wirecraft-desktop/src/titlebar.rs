@@ -3,6 +3,17 @@ use super::*;
 use gpui_component::{Sizable, tooltip::Tooltip};
 
 const COMMAND_LIST_WIDTH: f32 = 580.;
+const COFFEE_URL: &str = "https://buymeacoffee.com/alfu32";
+const COFFEE_CARD_WIDTH: f32 = 300.;
+/// Buy Me a Coffee's yellow and its dark text.
+const COFFEE_YELLOW: u32 = 0xffdd00;
+const COFFEE_INK: u32 = 0x0d0c22;
+static COFFEE_QR: std::sync::LazyLock<Arc<Image>> = std::sync::LazyLock::new(|| {
+    Arc::new(Image::from_bytes(
+        ImageFormat::Png,
+        include_bytes!("../../../assets/images/buymeacoffee-qr.png").to_vec(),
+    ))
+});
 /// The search box gives way to the project name, down to a usable minimum.
 fn search_width(window_width: f32) -> f32 {
     (window_width * 0.2).clamp(170., 340.)
@@ -164,6 +175,52 @@ impl Wirecraft {
                 .absolute()
                 .inset_0(),
             );
+        let coffee_open = self.menu.as_deref() == Some("Coffee");
+        let coffee_anchors = self.menu_anchors.clone();
+        // Before the window controls; the label gives way in a narrow window.
+        let wide = f32::from(window.viewport_size().width) >= 900.;
+        let coffee = div()
+            .id("buy-me-a-coffee")
+            .relative()
+            .flex_none()
+            .h(px(24.))
+            .px_2()
+            .flex()
+            .items_center()
+            .gap_1()
+            .rounded_md()
+            .cursor_pointer()
+            .bg(crate::chrome::color(COFFEE_YELLOW))
+            .text_color(crate::chrome::color(COFFEE_INK))
+            .text_xs()
+            .font_weight(FontWeight::SEMIBOLD)
+            .hover(|s| s.opacity(0.85))
+            .when(coffee_open, |b| {
+                b.border_1().border_color(crate::chrome::color(0xfff4b3))
+            })
+            .tooltip(|window, cx| Tooltip::new("Buy Me a Coffee").build(window, cx))
+            .occlude()
+            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+            .on_click(cx.listener(|this, _, _, cx| {
+                this.menu = if this.menu.as_deref() == Some("Coffee") {
+                    None
+                } else {
+                    Some("Coffee".into())
+                };
+                cx.notify();
+            }))
+            .child(icons::icon_in("coffee", crate::chrome::color(COFFEE_INK)))
+            .when(wide, |b| b.child("Buy me a coffee"))
+            .child(
+                canvas(
+                    move |b, _, _| {
+                        coffee_anchors.borrow_mut().insert("Coffee", b);
+                    },
+                    |_, _, _, _| {},
+                )
+                .absolute()
+                .inset_0(),
+            );
         gpui_component::TitleBar::new()
             .bg(crate::chrome::color(0x10161e))
             .border_color(crate::chrome::color(0x29323d))
@@ -179,7 +236,8 @@ impl Wirecraft {
                     .child(brand)
                     .child(tools)
                     .child(project)
-                    .child(search),
+                    .child(search)
+                    .child(coffee),
             )
             .into_any_element()
     }
@@ -316,6 +374,90 @@ impl Wirecraft {
                     .text_xs()
                     .text_color(muted)
                     .child("↑/↓: select · Enter: execute selected · Escape: close"),
+            )
+            .into_any_element()
+    }
+    /// The Buy Me a Coffee card under its title bar button: the QR code and the page link.
+    pub(super) fn render_coffee(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+        let padding = gpui_component::window_paddings(window);
+        let anchor = self
+            .menu_anchors
+            .borrow()
+            .get("Coffee")
+            .copied()
+            .unwrap_or_default();
+        let width = f32::from(window.viewport_size().width - padding.left - padding.right);
+        let left = (f32::from(anchor.right() - padding.left) - COFFEE_CARD_WIDTH)
+            .min(width - COFFEE_CARD_WIDTH - 4.)
+            .max(4.);
+        let top = f32::from(anchor.bottom() - padding.top) + 6.;
+        let anchors = self.menu_anchors.clone();
+        div()
+            .id("coffee-card")
+            .occlude()
+            .absolute()
+            .left(px(left))
+            .top(px(top))
+            .w(px(COFFEE_CARD_WIDTH))
+            .flex()
+            .flex_col()
+            .items_center()
+            .gap_3()
+            .p_4()
+            .rounded_md()
+            .border_1()
+            .border_color(crate::chrome::color(0x40505c))
+            .bg(crate::chrome::color(0x1c242e))
+            .shadow_lg()
+            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+            .on_mouse_down_out(cx.listener(move |this, event: &MouseDownEvent, _, cx| {
+                let on_button = anchors
+                    .borrow()
+                    .get("Coffee")
+                    .is_some_and(|b| b.contains(&event.position));
+                if !on_button && this.menu.as_deref() == Some("Coffee") {
+                    this.menu = None;
+                    cx.notify();
+                }
+            }))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap_2()
+                    .text_base()
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .child(icons::icon_in(
+                        "coffee",
+                        crate::chrome::color(COFFEE_YELLOW),
+                    ))
+                    .child("Buy Me a Coffee"),
+            )
+            .child(
+                img(COFFEE_QR.clone())
+                    .id("coffee-qr")
+                    .size(px(220.))
+                    .rounded_md(),
+            )
+            .child(
+                div()
+                    .text_xs()
+                    .text_color(crate::chrome::color(0x8fa6b5))
+                    .child("Scan the code, or open the page:"),
+            )
+            .child(
+                div()
+                    .id("coffee-link")
+                    .cursor_pointer()
+                    .text_color(crate::chrome::color(0x75d4d6))
+                    .underline()
+                    .hover(|s| s.text_color(crate::chrome::color(0xa6ecee)))
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        cx.open_url(COFFEE_URL);
+                        this.menu = None;
+                        cx.notify();
+                    }))
+                    .child("buymeacoffee.com/alfu32"),
             )
             .into_any_element()
     }
