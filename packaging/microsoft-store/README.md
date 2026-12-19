@@ -132,5 +132,10 @@ certification notes. Still to do in Partner Center:
   `packaging/windows/msix-identity.json`, copied from Partner Center's
   **Product identity**: `K3D0.wirecraft`, publisher `CN=7F0CBC95-…` and publisher
   display name `K3D0` (family name `K3D0.wirecraft_tfmtd4yrk952g`).
+- **Third-party payments.** From 0.30.0 the title bar's **Buy me a coffee**
+  button links to https://buymeacoffee.com/alfu32 for voluntary donations,
+  which unlock nothing. Tick Partner Center's check box declaring a third-party
+  payment provider (policy 10.8.2.7); without it, certification flags the link.
+  The certification notes describe the button.
 - Age rating questionnaire, markets, publisher declarations and the final
   submission are account-only steps; nothing here performs them.

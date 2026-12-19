@@ -12,6 +12,7 @@
     "price": "Free",
     "freeTrial": "None",
     "inAppPurchases": "None",
+    "thirdPartyPayments": "Yes: voluntary donations only. The title bar's Buy me a coffee button opens https://buymeacoffee.com/alfu32 in the default browser; nothing is unlocked or removed in return, so no Store in-app purchase applies (policy 10.8.2).",
     "website": "https://github.com/alfu32/wirecraft",
     "supportContact": "https://github.com/alfu32/wirecraft/issues",
     "privacyPolicy": "https://github.com/alfu32/wirecraft/blob/master/docs/PRIVACY_POLICY.md",
@@ -22,13 +23,14 @@
     "applicationInterfaceLanguages": ["en-US"],
     "accountRequired": false,
     "coreDesignRequiresInternet": false,
-    "certificationNotes": "Desktop dataflow designer and code generator. No login, subscription or external server is needed; the app starts its own backend bound to 127.0.0.1. Test with keyboard and mouse: open an example .orch from the portable release (examples/webserver-rust.orch), use the Designer tab, select an entity and open the Editor tab. Code checks, completion and hover need clang/clangd or rust-analyzer installed separately; without them the editor still works with syntax colors. The optional MCP server binds only to 127.0.0.1 with a bearer token; external agent clients are separate. The interface is English; Store descriptions and captions are localized. Needs graphics drivers supporting DirectX 11."
+    "certificationNotes": "Desktop dataflow designer and code generator. No login, subscription or external server is needed; the app starts its own backend bound to 127.0.0.1. Test with keyboard and mouse: open an example .orch from the portable release (examples/webserver-rust.orch), use the Designer tab, select an entity and open the Editor tab. Code checks, completion and hover need clang/clangd or rust-analyzer installed separately; without them the editor still works with syntax colors. The optional MCP server binds only to 127.0.0.1 with a bearer token; external agent clients are separate. The interface is English; Store descriptions and captions are localized. Needs graphics drivers supporting DirectX 11. The title bar's yellow Buy me a coffee button shows a QR code and a link to the developer's Buy Me a Coffee page for voluntary donations. It unlocks no features or content, and the third-party payment use is declared in Partner Center (policy 10.8.2.7)."
   },
   "accountOnlyStepsNotRepresentableInListingCsv": {
     "ageRating": "Complete the Partner Center/IARC questionnaire. No official rating has been assigned by this bundle. The app is a user-operated software design tool; the examples are web-server designs.",
     "marketsAndPublicationDate": "Use the publisher's chosen markets and schedule; no account settings were changed.",
     "publisherContactAndTraderDeclarations": "Use the verified publisher details already held in Partner Center. No address, phone number or private email is included here.",
     "packageUpload": "Upload the release workflow's x64 and arm64 MSIX packages (0.27.4 or later; 0.27.3 produced no MSIX). They carry the Product identity from Partner Center: Name K3D0.wirecraft, Publisher CN=7F0CBC95-8035-4AF2-9B17-C38D58351CE5, PublisherDisplayName K3D0 (packaging/windows/msix-identity.json).",
+    "thirdPartyPaymentDeclaration": "Tick the Partner Center check box that declares the use of a third-party payment provider (policy 10.8.2.7), for the Buy Me a Coffee donation link (0.30.0 or later). Leaving it unticked gets external payment links flagged in certification.",
     "finalSubmission": "Import and review the listing, complete account-only declarations, then submit in Partner Center. The local build does not publish or certify the app."
   }
 }
